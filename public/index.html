@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Antrean Klinik Hewan</title>
+<style>
+:root{--bg:#f3f6f4;--card:#fff;--ink:#1d2b26;--muted:#5d6e67;--line:#d5dfda;--accent:#1f6f5c;--red:#b3261e;--amber:#9a6200;--green:#2e6b3a}
+@media(prefers-color-scheme:dark){:root{--bg:#121917;--card:#1b2420;--ink:#e6efeb;--muted:#9bb0a8;--line:#2e3b36;--accent:#58b79e;--red:#ff8a80;--amber:#f2b94b;--green:#7bd08a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line);background:var(--card)}
+h1{font-size:1.15rem;margin:0}h2{font-size:1rem;margin:0 0 10px}
+main{max-width:1000px;margin:0 auto;padding:16px;display:grid;gap:16px}
+section{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px}
+input,select,textarea,button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:7px 9px}
+button{cursor:pointer;background:var(--accent);color:#fff;border-color:var(--accent)}
+button.sec{background:transparent;color:var(--ink);border-color:var(--line)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}.row>*{flex:1 1 150px}
+textarea{width:100%;min-height:70px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:.9rem}
+.tag{font-weight:600}.darurat{color:var(--red)}.sedang{color:var(--amber)}.rendah{color:var(--green)}
+.msg{padding:8px 10px;border-radius:4px;border:1px solid var(--line);margin-top:8px}.err{border-color:var(--red);color:var(--red)}
+.muted{color:var(--muted);font-size:.9rem}.hidden{display:none}
+.tbl{overflow-x:auto}
+</style>
+</head>
+<body>
+<div id="loginView" style="max-width:340px;margin:12vh auto;padding:0 16px">
+  <section>
+    <h1>Masuk petugas</h1>
+    <div class="row"><input id="u" placeholder="Nama pengguna" autocomplete="username"></div>
+    <div class="row"><input id="p" type="password" placeholder="Kata sandi" autocomplete="current-password"></div>
+    <button id="btnLogin">Masuk</button>
+    <div id="loginMsg" class="msg err hidden"></div>
+  </section>
+</div>
+
+<div id="appView" class="hidden">
+<header><h1>Antrean Klinik Hewan</h1><button class="sec" id="btnLogout">Keluar</button></header>
+<main>
+  <section>
+    <h2>Antrean saat ini</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>Urgensi</th><th>Hewan</th><th>Keluhan</th><th>Datang</th><th>Status</th><th>Aksi</th></tr></thead>
+      <tbody id="antrean"></tbody>
+    </table></div>
+    <p id="kosong" class="muted hidden">Belum ada hewan yang menunggu.</p>
+  </section>
+
+  <section>
+    <h2>Cari pasien lama</h2>
+    <div class="row">
+      <input id="cariNama" placeholder="Nama hewan">
+      <input id="cariHp" placeholder="Nomor HP pemilik">
+      <button id="btnCari">Cari</button>
+    </div>
+    <div class="tbl"><table><tbody id="hasilCari"></tbody></table></div>
+    <div id="riwayat"></div>
+  </section>
+
+  <section>
+    <h2>Daftarkan kunjungan</h2>
+    <p class="muted">Pilih hewan dari hasil pencarian, atau isi data hewan baru.</p>
+    <div class="row">
+      <input id="hNama" placeholder="Nama hewan"><input id="hJenis" placeholder="Jenis (kucing, anjing, ...)">
+      <input id="hUmur" type="number" step="0.1" min="0" placeholder="Umur (tahun)">
+    </div>
+    <div class="row"><input id="hPemilik" placeholder="Nama pemilik"><input id="hHp" placeholder="Nomor HP pemilik"></div>
+    <p id="terpilih" class="muted hidden"></p>
+    <textarea id="keluhan" placeholder="Keluhan dari pemilik"></textarea>
+    <div class="row" style="margin-top:8px">
+      <select id="urgensiManual">
+        <option value="">Urgensi: usulan AI</option>
+        <option value="rendah">Rendah</option><option value="sedang">Sedang</option><option value="darurat">Darurat</option>
+      </select>
+      <button id="btnDaftar">Daftarkan ke antrean</button>
+      <button class="sec" id="btnReset">Kosongkan form</button>
+    </div>
+    <div id="daftarMsg" class="msg hidden"></div>
+  </section>
+</main>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+let hewanTerpilih = null;
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+async function api(path, method='GET', data){
+  const r = await fetch('/api/'+path, {method, headers:{'Content-Type':'application/json'}, body: data ? JSON.stringify(data) : undefined});
+  const j = await r.json().catch(()=>({error:'Respons tidak valid'}));
+  if(r.status===401 && path!=='login'){ tampil(false); }
+  if(!r.ok) throw new Error(j.error||'Gagal');
+  return j;
+}
+function tampil(masuk){ $('loginView').classList.toggle('hidden',masuk); $('appView').classList.toggle('hidden',!masuk); }
+function pesan(el,teks,err){ el.textContent=teks; el.className='msg'+(err?' err':''); }
+
+$('btnLogin').onclick = async()=>{
+  try{ await api('login','POST',{username:$('u').value,password:$('p').value}); tampil(true); muatAntrean(); }
+  catch(e){ const m=$('loginMsg'); m.textContent=e.message; m.classList.remove('hidden'); }
+};
+$('btnLogout').onclick = async()=>{ await api('logout','POST'); tampil(false); };
+
+async function muatAntrean(){
+  try{
+    const d = await api('antrean');
+    $('kosong').classList.toggle('hidden', d.length>0);
+    $('antrean').innerHTML = d.map(k=>`<tr>
+      <td><select data-urg="${k.id}" class="tag ${k.urgensi}">${['rendah','sedang','darurat'].map(u=>`<option value="${u}" ${u===k.urgensi?'selected':''}>${u}</option>`).join('')}</select></td>
+      <td>${esc(k.hewan)}<div class="muted">${esc(k.jenis)} · ${esc(k.nama_pemilik)} · ${esc(k.hp_pemilik)}</div></td>
+      <td>${esc(k.ringkasan_ai||k.keluhan)}</td>
+      <td>${esc(k.waktu_datang.slice(11,16))}</td>
+      <td>${esc(k.status)}</td>
+      <td>${k.status==='menunggu'?`<button data-st="${k.id}" data-v="diperiksa">Periksa</button>`:`<button data-st="${k.id}" data-v="selesai">Selesai</button>`}
+          <button class="sec" data-st="${k.id}" data-v="batal">Batalkan</button></td></tr>`).join('');
+  }catch(e){}
+}
+$('antrean').onclick = async e=>{
+  const b=e.target.closest('button[data-st]'); if(!b) return;
+  if(b.dataset.v==='batal' && !confirm('Batalkan kunjungan ini? Data tetap tersimpan di riwayat.')) return;
+  try{ await api(`kunjungan/${b.dataset.st}/status`,'PATCH',{status:b.dataset.v}); muatAntrean(); }catch(err){ alert(err.message); }
+};
+$('antrean').onchange = async e=>{
+  const s=e.target.closest('select[data-urg]'); if(!s) return;
+  try{ await api(`kunjungan/${s.dataset.urg}/urgensi`,'PATCH',{urgensi:s.value}); muatAntrean(); }catch(err){ alert(err.message); }
+};
+
+$('btnCari').onclick = async()=>{
+  const q=$('cariNama').value.trim(), hp=$('cariHp').value.trim();
+  const qs=[q&&'q='+encodeURIComponent(q), hp&&'hp='+encodeURIComponent(hp)].filter(Boolean).join('&');
+  try{
+    const d = await api('hewan?'+qs);
+    $('hasilCari').innerHTML = d.length ? d.map(h=>`<tr><td>${esc(h.nama)} <span class="muted">(${esc(h.jenis)})</span><div class="muted">${esc(h.nama_pemilik)} · ${esc(h.hp_pemilik)}</div></td>
+      <td><button class="sec" data-riw="${h.id}">Riwayat</button> <button data-pilih='${esc(JSON.stringify(h))}'>Pilih</button></td></tr>`).join('')
+      : '<tr><td class="muted">Tidak ada hewan yang cocok.</td></tr>';
+  }catch(e){ $('hasilCari').innerHTML=`<tr><td class="err">${esc(e.message)}</td></tr>`; }
+};
+$('hasilCari').onclick = async e=>{
+  const r=e.target.closest('button[data-riw]'), p=e.target.closest('button[data-pilih]');
+  if(r){
+    const d = await api(`hewan/${r.dataset.riw}/kunjungan`);
+    $('riwayat').innerHTML = '<h2 style="margin-top:12px">Riwayat kunjungan</h2>' + (d.length ? '<table>'+d.map(k=>`<tr><td>${esc(k.waktu_datang.slice(0,10))}</td><td>${esc(k.ringkasan_ai||k.keluhan)}</td><td>${esc(k.status)}</td></tr>`).join('')+'</table>' : '<p class="muted">Belum ada kunjungan.</p>');
+  }
+  if(p){ hewanTerpilih=JSON.parse(p.dataset.pilih); $('terpilih').textContent=`Hewan dipilih: ${hewanTerpilih.nama} (${hewanTerpilih.nama_pemilik})`; $('terpilih').classList.remove('hidden'); }
+};
+$('btnReset').onclick = ()=>{ hewanTerpilih=null; ['hNama','hJenis','hUmur','hPemilik','hHp','keluhan'].forEach(i=>$(i).value=''); $('terpilih').classList.add('hidden'); $('urgensiManual').value=''; };
+
+$('btnDaftar').onclick = async()=>{
+  const m=$('daftarMsg'); m.classList.remove('hidden'); pesan(m,'Menyimpan...');
+  try{
+    let hid = hewanTerpilih?.id;
+    if(!hid){
+      const h = await api('hewan','POST',{nama:$('hNama').value,jenis:$('hJenis').value,umur_tahun:$('hUmur').value,nama_pemilik:$('hPemilik').value,hp_pemilik:$('hHp').value});
+      hid = h.id;
+    }
+    const k = await api('kunjungan','POST',{hewan_id:hid,keluhan:$('keluhan').value,urgensi:$('urgensiManual').value||null});
+    pesan(m, k.ai_berhasil ? `Terdaftar. Ringkasan AI: ${k.ringkasan_ai} (urgensi ${k.urgensi}, bisa diubah di antrean).` : `Terdaftar dengan urgensi ${k.urgensi}. ${k.pesan}`, !k.ai_berhasil);
+    $('btnReset').click(); muatAntrean();
+  }catch(e){ pesan(m,e.message,true); }
+};
+
+api('antrean').then(()=>{tampil(true);muatAntrean();}).catch(()=>tampil(false));
+setInterval(()=>{ if(!$('appView').classList.contains('hidden')) muatAntrean(); },15000);
+</script>
+</body>
+</html>
