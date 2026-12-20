@@ -83,13 +83,14 @@ try {
         $cek = db()->prepare('SELECT id FROM hewan WHERE id = ?'); $cek->execute([$hewanId]);
         if (!$cek->fetch()) out(['error' => 'Hewan tidak ditemukan'], 404);
 
-        $ai = ringkas_keluhan($keluhan); // null jika AI gagal
+        $pakaiAi = ($b['pakai_ai'] ?? true) !== false;
+        $ai = $pakaiAi ? ringkas_keluhan($keluhan) : null; // null jika AI dimatikan atau gagal
         $pesan = null;
         if ($ai) {
             $urgensi = ($manual !== null && $manual !== '') ? $manual : $ai['urgensi'];
         } else {
             $urgensi = ($manual !== null && $manual !== '') ? $manual : 'sedang';
-            $pesan = 'AI gagal. Pilih urgensi secara manual.';
+            $pesan = $pakaiAi ? 'AI gagal. Pilih urgensi secara manual.' : 'AI dimatikan. Pilih urgensi secara manual.';
         }
         $st = db()->prepare('INSERT INTO kunjungan (hewan_id, keluhan, ringkasan_ai, urgensi, urgensi_dari_ai) VALUES (?,?,?,?,?)');
         $st->execute([$hewanId, $keluhan, $ai['ringkasan'] ?? null, $urgensi, $ai['urgensi'] ?? null]);

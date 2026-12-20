@@ -76,6 +76,7 @@ th{font-weight:600;color:var(--muted);font-size:.9rem}
         <option value="">Urgensi: usulan AI</option>
         <option value="rendah">Rendah</option><option value="sedang">Sedang</option><option value="darurat">Darurat</option>
       </select>
+      <label><input type="checkbox" id="pakaiAi" checked> Pakai AI</label>
       <button id="btnDaftar">Daftarkan ke antrean</button>
       <button class="sec" id="btnReset">Kosongkan form</button>
     </div>
@@ -157,7 +158,7 @@ $('btnDaftar').onclick = async()=>{
       const h = await api('hewan','POST',{nama:$('hNama').value,jenis:$('hJenis').value,umur_tahun:$('hUmur').value,nama_pemilik:$('hPemilik').value,hp_pemilik:$('hHp').value});
       hid = h.id;
     }
-    const k = await api('kunjungan','POST',{hewan_id:hid,keluhan:$('keluhan').value,urgensi:$('urgensiManual').value||null});
+    const k = await api('kunjungan','POST',{hewan_id:hid,keluhan:$('keluhan').value,urgensi:$('urgensiManual').value||null,pakai_ai:$('pakaiAi').checked});
     pesan(m, k.ai_berhasil ? `Terdaftar. Ringkasan AI: ${k.ringkasan_ai} (urgensi ${k.urgensi}, bisa diubah di antrean).` : `Terdaftar dengan urgensi ${k.urgensi}. ${k.pesan}`, !k.ai_berhasil);
     $('btnReset').click(); muatAntrean();
   }catch(e){ pesan(m,e.message,true); }
