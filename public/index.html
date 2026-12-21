@@ -62,6 +62,14 @@ label.cek input{width:auto}
 .msg{margin-top:10px;padding:9px 11px;border-radius:8px;background:var(--ren-bg)}
 .msg.err{background:var(--dar-bg);color:var(--dar)}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--dar);color:#fff;padding:10px 16px;border-radius:8px;font-weight:700;max-width:90vw}
+#chatBtn{position:fixed;right:20px;bottom:20px;z-index:20;border-radius:99px;padding:12px 18px;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+#chatPanel{position:fixed;right:20px;bottom:76px;z-index:20;width:min(380px,calc(100vw - 24px));height:min(480px,70vh);display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:0 4px 18px rgba(0,0,0,.3)}
+#chatPanel header{background:var(--accent);color:var(--accent-ink);padding:10px 14px;font-weight:700}
+#chatLog{flex:1;overflow-y:auto;padding:12px;display:grid;gap:8px;align-content:start}
+.bub{max-width:88%;padding:8px 11px;border-radius:10px;white-space:pre-wrap}
+.bub.user{justify-self:end;background:var(--accent);color:var(--accent-ink)}
+.bub.bot{justify-self:start;background:var(--line)}
+#chatForm{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}
 </style>
 </head>
 <body>
@@ -128,6 +136,14 @@ label.cek input{width:auto}
     </div>
   </div>
 </div>
+<div id="chatWrap" class="hidden">
+  <button id="chatBtn" aria-expanded="false">Tanya asisten</button>
+  <section id="chatPanel" class="hidden" aria-label="Asisten antrean">
+    <header>Asisten antrean</header>
+    <div id="chatLog" aria-live="polite"><div class="bub bot">Halo. Tanyakan soal antrean hari ini atau cara memakai aplikasi. Saya tidak memberi diagnosis atau menyebut obat.</div></div>
+    <div id="chatForm"><input id="chatIn" placeholder="Tulis pertanyaan" aria-label="Pertanyaan" maxlength="500"><button id="chatKirim">Kirim</button></div>
+  </section>
+</div>
 <div id="toast" class="hidden" role="status"></div>
 
 <script>
@@ -143,7 +159,7 @@ async function api(path, method='GET', data){
   if(!r.ok) throw new Error(j.error||'Gagal');
   return j;
 }
-function tampil(masuk){ $('loginView').classList.toggle('hidden',masuk); $('appView').classList.toggle('hidden',!masuk); }
+function tampil(masuk){ $('loginView').classList.toggle('hidden',masuk); $('appView').classList.toggle('hidden',!masuk);  $('chatWrap').classList.toggle('hidden',!masuk); }
 function pesan(el,teks,err){ el.textContent=teks; el.className='msg'+(err?' err':''); }
 
 $('btnLogin').onclick = async()=>{
@@ -219,6 +235,22 @@ $('btnDaftar').onclick = async()=>{
     $('btnReset').click(); muatAntrean();
   }catch(e){ pesan(m,e.message,true); }
 };
+
+const riwChat=[];
+$('chatBtn').onclick=()=>{ const p=$('chatPanel'); p.classList.toggle('hidden'); $('chatBtn').setAttribute('aria-expanded',!p.classList.contains('hidden')); $('chatIn').focus(); };
+function tambahChat(role,teks){ const d=document.createElement('div'); d.className='bub '+role; d.textContent=teks; $('chatLog').appendChild(d); $('chatLog').scrollTop=1e9; return d; }
+async function kirimChat(){
+  const t=$('chatIn').value.trim(); if(!t) return;
+  $('chatIn').value=''; tambahChat('user',t);
+  const w=tambahChat('bot','Mengetik...');
+  try{
+    const r=await api('chat','POST',{pesan:t,riwayat:riwChat.slice(-6)});
+    w.textContent=r.jawaban||r.pesan;
+    if(r.jawaban) riwChat.push({role:'user',content:t},{role:'assistant',content:r.jawaban});
+  }catch(e){ w.textContent=e.message; }
+}
+$('chatKirim').onclick=kirimChat;
+$('chatIn').onkeydown=e=>{ if(e.key==='Enter') kirimChat(); };
 
 api('antrean').then(()=>{tampil(true);muatAntrean();}).catch(()=>tampil(false));
 setInterval(()=>{ if(!$('appView').classList.contains('hidden')) muatAntrean(); },15000);

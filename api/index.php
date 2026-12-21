@@ -133,6 +133,26 @@ try {
         out(db()->query($sql)->fetchAll());
     }
 
+    // ---------- CHATBOT ASISTEN ----------
+    if ($res === 'chat' && $method === 'POST') {
+        $b = body();
+        $pesan = trim((string)($b['pesan'] ?? ''));
+        if ($pesan === '' || mb_strlen($pesan) > 500) out(['error' => 'Pertanyaan wajib diisi (maks 500 karakter)'], 422);
+        $rows = db()->query("SELECT k.urgensi, k.status, k.waktu_datang, k.ringkasan_ai, k.keluhan, h.nama, h.jenis
+                             FROM kunjungan k JOIN hewan h ON h.id = k.hewan_id
+                             WHERE k.status IN ('menunggu','diperiksa')
+                             ORDER BY (k.urgensi = 'darurat') DESC, k.waktu_datang ASC, k.id ASC")->fetchAll();
+        $baris = [];
+        foreach ($rows as $i => $r) {
+            $baris[] = ($i + 1) . '. ' . $r['nama'] . ' (' . $r['jenis'] . '), urgensi ' . $r['urgensi'] . ', status ' . $r['status']
+                . ', datang ' . substr($r['waktu_datang'], 11, 5) . ', keluhan: ' . mb_substr($r['ringkasan_ai'] ?: $r['keluhan'], 0, 120);
+        }
+        $data = $baris ? implode("\n", $baris) : '(antrean kosong)';
+        $jawab = tanya_asisten($pesan, is_array($b['riwayat'] ?? null) ? $b['riwayat'] : [], $data);
+        if ($jawab === null) out(['jawaban' => null, 'pesan' => 'Asisten AI sedang tidak bisa dipakai. Antrean tetap bisa dikelola manual.']);
+        out(['jawaban' => $jawab]);
+    }
+
     out(['error' => 'Endpoint tidak ditemukan'], 404);
 } catch (Throwable $e) {
     error_log($e->getMessage());
