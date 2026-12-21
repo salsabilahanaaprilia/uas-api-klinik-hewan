@@ -3,73 +3,91 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Antrean Klinik Hewan</title>
+<title>VetCare | Manajemen Klinik Hewan</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#e9eeec;--panel:#fff;--ink:#14302b;--muted:#5a706b;--line:#cfdad7;--accent:#0f6b5e;--accent-ink:#fff;
---dar:#c4281c;--dar-bg:#fde8e6;--sed:#9a5b00;--sed-bg:#fff0d6;--ren:#25703a;--ren-bg:#e1f3e6}
-@media(prefers-color-scheme:dark){:root{--bg:#0f1a18;--panel:#17251f;--ink:#e4efec;--muted:#93aaa4;--line:#2a3d38;--accent:#4fc3ad;--accent-ink:#06211c;
---dar:#ff8f84;--dar-bg:#3d1d1a;--sed:#f2b84b;--sed-bg:#3a2c10;--ren:#7fd493;--ren-bg:#173424}}
+:root{color-scheme:light;--bg:#f3f7fd;--panel:#fff;--ink:#172b4d;--muted:#687b98;--line:#e2eaf5;--accent:#1764dc;--accent-ink:#fff;--accent-soft:#edf4ff;--dar:#c93645;--dar-bg:#fff0f1;--sed:#a66a08;--sed-bg:#fff6e5;--ren:#16845c;--ren-bg:#eaf8f1;--shadow:0 10px 28px rgba(24,65,125,.07)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif}
-h1{font-size:1.4rem;margin:0}h2{font-size:1.1rem;margin:0 0 12px}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+h1{font-size:1.55rem;margin:0;letter-spacing:-.5px}h2{font-size:1.02rem;margin:0 0 14px;letter-spacing:-.2px}
 .hidden{display:none!important}
-input,select,textarea,button{font:inherit;color:inherit;border-radius:6px}
-input,select,textarea{background:var(--panel);border:1px solid var(--line);padding:9px 11px;width:100%}
-textarea{min-height:84px;resize:vertical}
-button{cursor:pointer;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);padding:9px 14px;font-weight:700}
-button.sec{background:transparent;color:var(--ink);border-color:var(--line)}
-button.bahaya{background:transparent;color:var(--dar);border-color:var(--dar)}
-:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-label.cek{display:flex;gap:8px;align-items:center;font-weight:700}
-label.cek input{width:auto}
+input,select,textarea,button{font:inherit;color:inherit;border-radius:9px}
+input,select,textarea{background:#fff;border:1px solid var(--line);padding:10px 12px;width:100%;transition:border .15s,box-shadow .15s}
+input:focus,select:focus,textarea:focus{outline:0;border-color:#8bb5f5;box-shadow:0 0 0 3px #1764dc16}
+textarea{min-height:92px;resize:vertical}
+button{cursor:pointer;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);padding:9px 14px;font-weight:700;transition:.15s}
+button:hover{filter:brightness(.96);transform:translateY(-1px)}
+button.sec{background:#fff;color:#536985;border-color:var(--line)}
+button.bahaya{background:#fff;color:var(--dar);border-color:#f3cbd0}
+:focus-visible{outline:3px solid #8bb5f5;outline-offset:2px}
+label.cek{display:flex;gap:8px;align-items:center;font-weight:650;color:var(--muted)}
+label.cek input{width:auto;accent-color:var(--accent)}
 /* login */
-#loginView{min-height:100vh;display:grid;place-items:center;padding:16px}
-.login{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:28px;width:100%;max-width:360px;display:grid;gap:12px}
-.login p{margin:0;color:var(--muted)}
+#loginView{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 12% 12%,#dceaff,transparent 32%),linear-gradient(135deg,#f7faff,#edf4ff)}
+.login{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:32px;width:100%;max-width:390px;display:grid;gap:13px;box-shadow:0 18px 55px rgba(24,65,125,.12)}
+.login:before{content:"✚";display:grid;place-items:center;width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,#3484f5,#1251c5);color:white;font-size:24px;box-shadow:0 7px 16px #1764dc30}
+.login h1{font-size:25px}.login p{margin:-7px 0 8px;color:var(--muted)}
+.login input{padding:12px}
 /* aplikasi */
-.top{background:var(--accent);color:var(--accent-ink);padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.top button{background:transparent;color:var(--accent-ink);border-color:currentColor}
-.ringkas{display:flex;gap:18px;font-weight:700}
-.wrap{max-width:1180px;margin:0 auto;padding:20px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);gap:20px;align-items:start}
-@media(max-width:860px){.wrap{grid-template-columns:1fr;padding:12px}}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px}
-.stack{display:grid;gap:20px}
+.top{background:#fff;color:var(--ink);padding:14px max(22px,calc((100vw - 1260px)/2));display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--line);box-shadow:0 3px 12px #1d4f8c08}
+.top h1{display:flex;align-items:center;gap:11px;font-size:19px}.top h1:before{content:"✚";display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#3484f5,#1251c5);color:white;font-size:20px}
+.top button{background:#fff;color:var(--accent);border-color:#cbdcf5}
+.ringkas{display:flex;gap:9px;font-weight:750;flex-wrap:wrap}.ringkas span{padding:7px 11px;border-radius:30px;background:var(--accent-soft);color:#2459a7;font-size:12px}
+.wrap{max-width:1260px;margin:0 auto;padding:24px 22px 36px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(320px,.95fr);gap:18px;align-items:start}
+@media(max-width:880px){.wrap{grid-template-columns:1fr;padding:16px 13px 28px}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:20px;box-shadow:var(--shadow)}
+.stack{display:grid;gap:18px}
+.panel h2{display:flex;align-items:center;gap:9px}.panel h2:before{content:"";height:18px;width:4px;border-radius:4px;background:var(--accent)}
 /* antrean */
-#antrean{display:grid;gap:10px}
-.tiket{display:grid;grid-template-columns:56px 1fr;border:1px solid var(--line);border-left:8px solid var(--ren);border-radius:8px;overflow:hidden;background:var(--panel)}
-.tiket.sedang{border-left-color:var(--sed)}.tiket.darurat{border-left-color:var(--dar);background:var(--dar-bg)}
-.nomor{display:grid;place-items:center;font-size:1.8rem;font-weight:700;color:var(--muted)}
-.isi{padding:12px 14px 12px 0;display:grid;gap:6px}
+#antrean{display:grid;gap:11px}
+.tiket{display:grid;grid-template-columns:55px 1fr;border:1px solid var(--line);border-left:4px solid var(--ren);border-radius:12px;overflow:hidden;background:#fff}
+.tiket.sedang{border-left-color:#e0a12c}.tiket.darurat{border-left-color:var(--dar);background:var(--dar-bg)}
+.nomor{display:grid;place-items:center;font-size:1.5rem;font-weight:800;color:#6f83a2;background:#f7faff}
+.isi{padding:12px 14px;display:grid;gap:7px;min-width:0}
 .baris{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
-.nama{font-size:1.15rem;font-weight:700}
-.meta{color:var(--muted);font-size:.92rem}
-.keluhan{margin:0}
-.aksi{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.urg{width:auto;font-weight:700;padding:5px 8px}
+.nama{font-size:1.05rem;font-weight:750}
+.meta{color:var(--muted);font-size:.83rem}
+.keluhan{margin:0;overflow-wrap:anywhere}
+.aksi{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.urg{width:auto;font-weight:750;padding:6px 9px;font-size:12px;background:#fff}
 .urg.darurat{color:var(--dar)}.urg.sedang{color:var(--sed)}.urg.rendah{color:var(--ren)}
-.st{font-size:.85rem;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--line)}
-.kosong{padding:26px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:8px}
+.st{font-size:.75rem;font-weight:750;padding:4px 9px;border-radius:99px;background:#edf2f8;color:#51647f}
+.kosong{padding:30px 18px;text-align:center;color:var(--muted);border:1px dashed #cbd8e9;border-radius:11px;background:#f9fbff}
 /* form */
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
 .grid .penuh{grid-column:1/-1}
 .hasil{display:grid;gap:8px;margin-top:10px}
-.item{display:flex;justify-content:space-between;gap:8px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:8px 10px;flex-wrap:wrap}
-.pilih{border-color:var(--accent);background:var(--ren-bg);padding:8px 10px;border-radius:8px;margin-bottom:10px;font-weight:700}
-.riw{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
-.riw div{padding:6px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:90px 1fr auto;gap:8px}
-.msg{margin-top:10px;padding:9px 11px;border-radius:8px;background:var(--ren-bg)}
+.item{display:flex;justify-content:space-between;gap:8px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px 11px;flex-wrap:wrap}
+.pilih{border:1px solid #c7dcff;background:var(--accent-soft);color:#2459a7;padding:9px 11px;border-radius:9px;margin-bottom:11px;font-weight:700}
+.riw{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
+.riw div{padding:8px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:90px 1fr auto;gap:8px;align-items:start}
+.msg{margin-top:10px;padding:10px 12px;border-radius:9px;background:var(--ren-bg);color:#176d4d;font-size:13px}
 .msg.err{background:var(--dar-bg);color:var(--dar)}
-#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--dar);color:#fff;padding:10px 16px;border-radius:8px;font-weight:700;max-width:90vw}
-#chatBtn{position:fixed;right:20px;bottom:20px;z-index:20;border-radius:99px;padding:12px 18px;box-shadow:0 2px 8px rgba(0,0,0,.3)}
-#chatPanel{position:fixed;right:20px;bottom:76px;z-index:20;width:min(380px,calc(100vw - 24px));height:min(480px,70vh);display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:0 4px 18px rgba(0,0,0,.3)}
-#chatPanel header{background:var(--accent);color:var(--accent-ink);padding:10px 14px;font-weight:700}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#172b4d;color:#fff;padding:11px 16px;border-radius:10px;font-weight:650;max-width:90vw;box-shadow:var(--shadow);z-index:30}
+#chatBtn{position:fixed;right:20px;bottom:20px;z-index:20;border-radius:99px;padding:12px 18px;box-shadow:0 7px 18px #1764dc40}
+#chatPanel{position:fixed;right:20px;bottom:76px;z-index:20;width:min(380px,calc(100vw - 24px));height:min(480px,70vh);display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 15px 45px #183e741f}
+#chatPanel header{background:linear-gradient(120deg,#2878ed,#1555c7);color:#fff;padding:12px 15px;font-weight:750}
 #chatLog{flex:1;overflow-y:auto;padding:12px;display:grid;gap:8px;align-content:start}
-.bub{max-width:88%;padding:8px 11px;border-radius:10px;white-space:pre-wrap}
-.bub.user{justify-self:end;background:var(--accent);color:var(--accent-ink)}
-.bub.bot{justify-self:start;background:var(--line)}
-#chatForm{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}
+.bub{max-width:88%;padding:9px 12px;border-radius:12px;white-space:pre-wrap;font-size:13px}
+.bub.user{justify-self:end;background:var(--accent);color:#fff}
+.bub.bot{justify-self:start;background:#edf3fb;color:#253c5e}
+#chatForm{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line);background:#fff}
+#chatForm input{min-width:0}
+@media(max-width:520px){.top{padding:12px 14px}.top h1{font-size:17px}.ringkas{gap:5px}.ringkas span{font-size:11px;padding:6px 8px}.panel{padding:15px}.grid{grid-template-columns:1fr}.grid .penuh{grid-column:auto}.riw div{grid-template-columns:1fr;gap:3px}#chatBtn{right:13px;bottom:13px}#chatPanel{right:12px;bottom:68px}}
+
+/* dashboard overview */
+.overview{max-width:1260px;margin:22px auto 0;padding:0 22px}
+.welcome{display:flex;justify-content:space-between;align-items:center;gap:15px;margin:0 0 14px}
+.eyebrow{font-size:10px;letter-spacing:1.5px;font-weight:800;color:var(--accent)}
+.welcome h2{font-size:23px;margin:2px 0 3px}.welcome h2:before{display:none}
+.welcome p{margin:0;color:var(--muted)}
+.welcome-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:15px;background:var(--accent-soft);font-size:24px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:13px;padding:14px 17px;box-shadow:var(--shadow)}
+.stat-label{display:block;color:var(--muted);font-size:12px;font-weight:700}.stat strong{display:block;font-size:26px;line-height:1.3;margin:3px 0;color:var(--ink)}.stat small{color:var(--muted);font-size:11px}
+@media(max-width:880px){.overview{padding:0 13px;margin-top:17px}}
+@media(max-width:520px){.stats{gap:8px}.stat{padding:11px}.stat strong{font-size:22px}.stat small{font-size:10px}.welcome h2{font-size:20px}}
 </style>
 </head>
 <body>
@@ -92,6 +110,14 @@ label.cek input{width:auto}
     <button id="btnLogout">Keluar</button>
   </div>
 
+  <div class="overview">
+    <div class="welcome"><div><div class="eyebrow">CLINIC OVERVIEW</div><h2>Dashboard Klinik</h2><p>Pantau antrean dan aktivitas pelayanan hari ini.</p></div><span class="welcome-icon">🐾</span></div>
+    <div class="stats">
+      <article class="stat"><span class="stat-label">Antrean aktif</span><strong id="statAktif">0</strong><small>Pasien menunggu dan diperiksa</small></article>
+      <article class="stat"><span class="stat-label">Menunggu</span><strong id="statMenunggu">0</strong><small>Dalam daftar antrean</small></article>
+      <article class="stat"><span class="stat-label">Darurat</span><strong id="statDarurat">0</strong><small>Prioritas perhatian</small></article>
+    </div>
+  </div>
   <div class="wrap">
     <section class="panel" aria-labelledby="hAntrean">
       <h2 id="hAntrean">Antrean saat ini</h2>
@@ -154,8 +180,9 @@ function toast(t){ const e=$('toast'); e.textContent=t; e.classList.remove('hidd
 
 async function api(path, method='GET', data){
   const r = await fetch('/api/'+path, {method, headers:{'Content-Type':'application/json'}, body: data ? JSON.stringify(data) : undefined});
-  const j = await r.json().catch(()=>({error:'Respons tidak valid'}));
+  const j = await r.json().catch(()=>null);
   if(r.status===401 && path!=='login'){ tampil(false); }
+  if(j===null) throw new Error('Server bermasalah (respons bukan JSON). Cek terminal PHP.');
   if(!r.ok) throw new Error(j.error||'Gagal');
   return j;
 }
@@ -173,8 +200,11 @@ async function muatAntrean(){
   try{
     const d = await api('antrean');
     $('kosong').classList.toggle('hidden', d.length>0);
-    $('cMenunggu').textContent = d.length+' menunggu';
+    $('cMenunggu').textContent = d.length+' antrean aktif';
     $('cDarurat').textContent = d.filter(k=>k.urgensi==='darurat').length+' darurat';
+    $('statAktif').textContent = d.length;
+    $('statMenunggu').textContent = d.filter(k=>k.status==='menunggu').length;
+    $('statDarurat').textContent = d.filter(k=>k.urgensi==='darurat').length;
     $('antrean').innerHTML = d.map((k,i)=>`<article class="tiket ${k.urgensi}">
       <div class="nomor" aria-label="Urutan ${i+1}">${i+1}</div>
       <div class="isi">
