@@ -4,91 +4,137 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Antrean Klinik Hewan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f3f6f4;--card:#fff;--ink:#1d2b26;--muted:#5d6e67;--line:#d5dfda;--accent:#1f6f5c;--red:#b3261e;--amber:#9a6200;--green:#2e6b3a}
-@media(prefers-color-scheme:dark){:root{--bg:#121917;--card:#1b2420;--ink:#e6efeb;--muted:#9bb0a8;--line:#2e3b36;--accent:#58b79e;--red:#ff8a80;--amber:#f2b94b;--green:#7bd08a}}
+:root{--bg:#e9eeec;--panel:#fff;--ink:#14302b;--muted:#5a706b;--line:#cfdad7;--accent:#0f6b5e;--accent-ink:#fff;
+--dar:#c4281c;--dar-bg:#fde8e6;--sed:#9a5b00;--sed-bg:#fff0d6;--ren:#25703a;--ren-bg:#e1f3e6}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1a18;--panel:#17251f;--ink:#e4efec;--muted:#93aaa4;--line:#2a3d38;--accent:#4fc3ad;--accent-ink:#06211c;
+--dar:#ff8f84;--dar-bg:#3d1d1a;--sed:#f2b84b;--sed-bg:#3a2c10;--ren:#7fd493;--ren-bg:#173424}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
-header{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line);background:var(--card)}
-h1{font-size:1.15rem;margin:0}h2{font-size:1rem;margin:0 0 10px}
-main{max-width:1000px;margin:0 auto;padding:16px;display:grid;gap:16px}
-section{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px}
-input,select,textarea,button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:7px 9px}
-button{cursor:pointer;background:var(--accent);color:#fff;border-color:var(--accent)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif}
+h1{font-size:1.4rem;margin:0}h2{font-size:1.1rem;margin:0 0 12px}
+.hidden{display:none!important}
+input,select,textarea,button{font:inherit;color:inherit;border-radius:6px}
+input,select,textarea{background:var(--panel);border:1px solid var(--line);padding:9px 11px;width:100%}
+textarea{min-height:84px;resize:vertical}
+button{cursor:pointer;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);padding:9px 14px;font-weight:700}
 button.sec{background:transparent;color:var(--ink);border-color:var(--line)}
-button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}.row>*{flex:1 1 150px}
-textarea{width:100%;min-height:70px}
-table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-weight:600;color:var(--muted);font-size:.9rem}
-.tag{font-weight:600}.darurat{color:var(--red)}.sedang{color:var(--amber)}.rendah{color:var(--green)}
-.msg{padding:8px 10px;border-radius:4px;border:1px solid var(--line);margin-top:8px}.err{border-color:var(--red);color:var(--red)}
-.muted{color:var(--muted);font-size:.9rem}.hidden{display:none}
-.tbl{overflow-x:auto}
+button.bahaya{background:transparent;color:var(--dar);border-color:var(--dar)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+label.cek{display:flex;gap:8px;align-items:center;font-weight:700}
+label.cek input{width:auto}
+/* login */
+#loginView{min-height:100vh;display:grid;place-items:center;padding:16px}
+.login{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:28px;width:100%;max-width:360px;display:grid;gap:12px}
+.login p{margin:0;color:var(--muted)}
+/* aplikasi */
+.top{background:var(--accent);color:var(--accent-ink);padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.top button{background:transparent;color:var(--accent-ink);border-color:currentColor}
+.ringkas{display:flex;gap:18px;font-weight:700}
+.wrap{max-width:1180px;margin:0 auto;padding:20px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);gap:20px;align-items:start}
+@media(max-width:860px){.wrap{grid-template-columns:1fr;padding:12px}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px}
+.stack{display:grid;gap:20px}
+/* antrean */
+#antrean{display:grid;gap:10px}
+.tiket{display:grid;grid-template-columns:56px 1fr;border:1px solid var(--line);border-left:8px solid var(--ren);border-radius:8px;overflow:hidden;background:var(--panel)}
+.tiket.sedang{border-left-color:var(--sed)}.tiket.darurat{border-left-color:var(--dar);background:var(--dar-bg)}
+.nomor{display:grid;place-items:center;font-size:1.8rem;font-weight:700;color:var(--muted)}
+.isi{padding:12px 14px 12px 0;display:grid;gap:6px}
+.baris{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.nama{font-size:1.15rem;font-weight:700}
+.meta{color:var(--muted);font-size:.92rem}
+.keluhan{margin:0}
+.aksi{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.urg{width:auto;font-weight:700;padding:5px 8px}
+.urg.darurat{color:var(--dar)}.urg.sedang{color:var(--sed)}.urg.rendah{color:var(--ren)}
+.st{font-size:.85rem;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--line)}
+.kosong{padding:26px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:8px}
+/* form */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.grid .penuh{grid-column:1/-1}
+.hasil{display:grid;gap:8px;margin-top:10px}
+.item{display:flex;justify-content:space-between;gap:8px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:8px 10px;flex-wrap:wrap}
+.pilih{border-color:var(--accent);background:var(--ren-bg);padding:8px 10px;border-radius:8px;margin-bottom:10px;font-weight:700}
+.riw{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.riw div{padding:6px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:90px 1fr auto;gap:8px}
+.msg{margin-top:10px;padding:9px 11px;border-radius:8px;background:var(--ren-bg)}
+.msg.err{background:var(--dar-bg);color:var(--dar)}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--dar);color:#fff;padding:10px 16px;border-radius:8px;font-weight:700;max-width:90vw}
 </style>
 </head>
 <body>
-<div id="loginView" style="max-width:340px;margin:12vh auto;padding:0 16px">
-  <section>
+
+<div id="loginView">
+  <div class="login">
     <h1>Masuk petugas</h1>
-    <div class="row"><input id="u" placeholder="Nama pengguna" autocomplete="username"></div>
-    <div class="row"><input id="p" type="password" placeholder="Kata sandi" autocomplete="current-password"></div>
+    <p>Antrean Klinik Hewan</p>
+    <input id="u" placeholder="Nama pengguna" autocomplete="username" aria-label="Nama pengguna">
+    <input id="p" type="password" placeholder="Kata sandi" autocomplete="current-password" aria-label="Kata sandi">
     <button id="btnLogin">Masuk</button>
     <div id="loginMsg" class="msg err hidden"></div>
-  </section>
+  </div>
 </div>
 
 <div id="appView" class="hidden">
-<header><h1>Antrean Klinik Hewan</h1><button class="sec" id="btnLogout">Keluar</button></header>
-<main>
-  <section>
-    <h2>Antrean saat ini</h2>
-    <div class="tbl"><table>
-      <thead><tr><th>Urgensi</th><th>Hewan</th><th>Keluhan</th><th>Datang</th><th>Status</th><th>Aksi</th></tr></thead>
-      <tbody id="antrean"></tbody>
-    </table></div>
-    <p id="kosong" class="muted hidden">Belum ada hewan yang menunggu.</p>
-  </section>
+  <div class="top">
+    <h1>Antrean Klinik Hewan</h1>
+    <div class="ringkas"><span id="cMenunggu">0 menunggu</span><span id="cDarurat">0 darurat</span></div>
+    <button id="btnLogout">Keluar</button>
+  </div>
 
-  <section>
-    <h2>Cari pasien lama</h2>
-    <div class="row">
-      <input id="cariNama" placeholder="Nama hewan">
-      <input id="cariHp" placeholder="Nomor HP pemilik">
-      <button id="btnCari">Cari</button>
-    </div>
-    <div class="tbl"><table><tbody id="hasilCari"></tbody></table></div>
-    <div id="riwayat"></div>
-  </section>
+  <div class="wrap">
+    <section class="panel" aria-labelledby="hAntrean">
+      <h2 id="hAntrean">Antrean saat ini</h2>
+      <div id="antrean"></div>
+      <p id="kosong" class="kosong hidden">Belum ada hewan yang menunggu. Daftarkan kunjungan di panel sebelah.</p>
+    </section>
 
-  <section>
-    <h2>Daftarkan kunjungan</h2>
-    <p class="muted">Pilih hewan dari hasil pencarian, atau isi data hewan baru.</p>
-    <div class="row">
-      <input id="hNama" placeholder="Nama hewan"><input id="hJenis" placeholder="Jenis (kucing, anjing, ...)">
-      <input id="hUmur" type="number" step="0.1" min="0" placeholder="Umur (tahun)">
+    <div class="stack">
+      <section class="panel">
+        <h2>Daftarkan kunjungan</h2>
+        <p id="terpilih" class="pilih hidden"></p>
+        <div class="grid">
+          <input id="hNama" placeholder="Nama hewan" aria-label="Nama hewan">
+          <input id="hJenis" placeholder="Jenis (kucing, anjing, ...)" aria-label="Jenis hewan">
+          <input id="hUmur" type="number" step="0.1" min="0" placeholder="Umur (tahun)" aria-label="Umur">
+          <input id="hHp" placeholder="Nomor HP pemilik" aria-label="Nomor HP pemilik">
+          <input id="hPemilik" class="penuh" placeholder="Nama pemilik" aria-label="Nama pemilik">
+          <textarea id="keluhan" class="penuh" placeholder="Keluhan dari pemilik" aria-label="Keluhan"></textarea>
+          <select id="urgensiManual" aria-label="Urgensi">
+            <option value="">Urgensi: usulan AI</option>
+            <option value="rendah">Rendah</option><option value="sedang">Sedang</option><option value="darurat">Darurat</option>
+          </select>
+          <label class="cek"><input type="checkbox" id="pakaiAi" checked> Pakai AI</label>
+        </div>
+        <div class="aksi">
+          <button id="btnDaftar">Daftarkan ke antrean</button>
+          <button class="sec" id="btnReset">Kosongkan form</button>
+        </div>
+        <div id="daftarMsg" class="msg hidden"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Cari pasien lama</h2>
+        <div class="grid">
+          <input id="cariNama" placeholder="Nama hewan" aria-label="Cari nama hewan">
+          <input id="cariHp" placeholder="Nomor HP pemilik" aria-label="Cari nomor HP">
+          <button class="penuh" id="btnCari">Cari</button>
+        </div>
+        <div id="hasilCari" class="hasil"></div>
+        <div id="riwayat"></div>
+      </section>
     </div>
-    <div class="row"><input id="hPemilik" placeholder="Nama pemilik"><input id="hHp" placeholder="Nomor HP pemilik"></div>
-    <p id="terpilih" class="muted hidden"></p>
-    <textarea id="keluhan" placeholder="Keluhan dari pemilik"></textarea>
-    <div class="row" style="margin-top:8px">
-      <select id="urgensiManual">
-        <option value="">Urgensi: usulan AI</option>
-        <option value="rendah">Rendah</option><option value="sedang">Sedang</option><option value="darurat">Darurat</option>
-      </select>
-      <label><input type="checkbox" id="pakaiAi" checked> Pakai AI</label>
-      <button id="btnDaftar">Daftarkan ke antrean</button>
-      <button class="sec" id="btnReset">Kosongkan form</button>
-    </div>
-    <div id="daftarMsg" class="msg hidden"></div>
-  </section>
-</main>
+  </div>
 </div>
+<div id="toast" class="hidden" role="status"></div>
 
 <script>
 const $ = id => document.getElementById(id);
-let hewanTerpilih = null;
+let hewanTerpilih = null, toastT;
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function toast(t){ const e=$('toast'); e.textContent=t; e.classList.remove('hidden'); clearTimeout(toastT); toastT=setTimeout(()=>e.classList.add('hidden'),4000); }
 
 async function api(path, method='GET', data){
   const r = await fetch('/api/'+path, {method, headers:{'Content-Type':'application/json'}, body: data ? JSON.stringify(data) : undefined});
@@ -104,49 +150,59 @@ $('btnLogin').onclick = async()=>{
   try{ await api('login','POST',{username:$('u').value,password:$('p').value}); tampil(true); muatAntrean(); }
   catch(e){ const m=$('loginMsg'); m.textContent=e.message; m.classList.remove('hidden'); }
 };
+$('p').onkeydown = e=>{ if(e.key==='Enter') $('btnLogin').click(); };
 $('btnLogout').onclick = async()=>{ await api('logout','POST'); tampil(false); };
 
 async function muatAntrean(){
   try{
     const d = await api('antrean');
     $('kosong').classList.toggle('hidden', d.length>0);
-    $('antrean').innerHTML = d.map(k=>`<tr>
-      <td><select data-urg="${k.id}" class="tag ${k.urgensi}">${['rendah','sedang','darurat'].map(u=>`<option value="${u}" ${u===k.urgensi?'selected':''}>${u}</option>`).join('')}</select></td>
-      <td>${esc(k.hewan)}<div class="muted">${esc(k.jenis)} · ${esc(k.nama_pemilik)} · ${esc(k.hp_pemilik)}</div></td>
-      <td>${esc(k.ringkasan_ai||k.keluhan)}</td>
-      <td>${esc(k.waktu_datang.slice(11,16))}</td>
-      <td>${esc(k.status)}</td>
-      <td>${k.status==='menunggu'?`<button data-st="${k.id}" data-v="diperiksa">Periksa</button>`:`<button data-st="${k.id}" data-v="selesai">Selesai</button>`}
-          <button class="sec" data-st="${k.id}" data-v="batal">Batalkan</button></td></tr>`).join('');
+    $('cMenunggu').textContent = d.length+' menunggu';
+    $('cDarurat').textContent = d.filter(k=>k.urgensi==='darurat').length+' darurat';
+    $('antrean').innerHTML = d.map((k,i)=>`<article class="tiket ${k.urgensi}">
+      <div class="nomor" aria-label="Urutan ${i+1}">${i+1}</div>
+      <div class="isi">
+        <div class="baris"><span class="nama">${esc(k.hewan)} <span class="meta">${esc(k.jenis)}</span></span>
+          <span class="meta">Datang ${esc(k.waktu_datang.slice(11,16))}</span></div>
+        <div class="meta">Pemilik: ${esc(k.nama_pemilik)}, ${esc(k.hp_pemilik)}</div>
+        <p class="keluhan">${esc(k.ringkasan_ai||k.keluhan)}</p>
+        <div class="aksi">
+          <select class="urg ${k.urgensi}" data-urg="${k.id}" aria-label="Urgensi ${esc(k.hewan)}">${['rendah','sedang','darurat'].map(u=>`<option value="${u}" ${u===k.urgensi?'selected':''}>${u}</option>`).join('')}</select>
+          <span class="st">${esc(k.status)}</span>
+          ${k.status==='menunggu'?`<button data-st="${k.id}" data-v="diperiksa">Periksa</button>`:`<button data-st="${k.id}" data-v="selesai">Selesai</button>`}
+          <button class="bahaya" data-st="${k.id}" data-v="batal">Batalkan</button>
+        </div></div></article>`).join('');
   }catch(e){}
 }
 $('antrean').onclick = async e=>{
   const b=e.target.closest('button[data-st]'); if(!b) return;
   if(b.dataset.v==='batal' && !confirm('Batalkan kunjungan ini? Data tetap tersimpan di riwayat.')) return;
-  try{ await api(`kunjungan/${b.dataset.st}/status`,'PATCH',{status:b.dataset.v}); muatAntrean(); }catch(err){ alert(err.message); }
+  try{ await api(`kunjungan/${b.dataset.st}/status`,'PATCH',{status:b.dataset.v}); muatAntrean(); }catch(err){ toast(err.message); muatAntrean(); }
 };
 $('antrean').onchange = async e=>{
   const s=e.target.closest('select[data-urg]'); if(!s) return;
-  try{ await api(`kunjungan/${s.dataset.urg}/urgensi`,'PATCH',{urgensi:s.value}); muatAntrean(); }catch(err){ alert(err.message); }
+  try{ await api(`kunjungan/${s.dataset.urg}/urgensi`,'PATCH',{urgensi:s.value}); }catch(err){ toast(err.message); }
+  muatAntrean();
 };
 
 $('btnCari').onclick = async()=>{
   const q=$('cariNama').value.trim(), hp=$('cariHp').value.trim();
   const qs=[q&&'q='+encodeURIComponent(q), hp&&'hp='+encodeURIComponent(hp)].filter(Boolean).join('&');
+  $('riwayat').innerHTML='';
   try{
     const d = await api('hewan?'+qs);
-    $('hasilCari').innerHTML = d.length ? d.map(h=>`<tr><td>${esc(h.nama)} <span class="muted">(${esc(h.jenis)})</span><div class="muted">${esc(h.nama_pemilik)} · ${esc(h.hp_pemilik)}</div></td>
-      <td><button class="sec" data-riw="${h.id}">Riwayat</button> <button data-pilih='${esc(JSON.stringify(h))}'>Pilih</button></td></tr>`).join('')
-      : '<tr><td class="muted">Tidak ada hewan yang cocok.</td></tr>';
-  }catch(e){ $('hasilCari').innerHTML=`<tr><td class="err">${esc(e.message)}</td></tr>`; }
+    $('hasilCari').innerHTML = d.length ? d.map(h=>`<div class="item"><div><b>${esc(h.nama)}</b> <span class="meta">${esc(h.jenis)}</span><div class="meta">${esc(h.nama_pemilik)}, ${esc(h.hp_pemilik)}</div></div>
+      <div class="aksi"><button class="sec" data-riw="${h.id}">Riwayat</button><button data-pilih='${esc(JSON.stringify(h))}'>Pilih</button></div></div>`).join('')
+      : '<div class="kosong">Tidak ada hewan yang cocok. Isi data hewan baru di form pendaftaran.</div>';
+  }catch(e){ $('hasilCari').innerHTML=`<div class="msg err">${esc(e.message)}</div>`; }
 };
 $('hasilCari').onclick = async e=>{
   const r=e.target.closest('button[data-riw]'), p=e.target.closest('button[data-pilih]');
   if(r){
     const d = await api(`hewan/${r.dataset.riw}/kunjungan`);
-    $('riwayat').innerHTML = '<h2 style="margin-top:12px">Riwayat kunjungan</h2>' + (d.length ? '<table>'+d.map(k=>`<tr><td>${esc(k.waktu_datang.slice(0,10))}</td><td>${esc(k.ringkasan_ai||k.keluhan)}</td><td>${esc(k.status)}</td></tr>`).join('')+'</table>' : '<p class="muted">Belum ada kunjungan.</p>');
+    $('riwayat').innerHTML = '<div class="riw"><b>Riwayat kunjungan</b>' + (d.length ? d.map(k=>`<div><span class="meta">${esc(k.waktu_datang.slice(0,10))}</span><span>${esc(k.ringkasan_ai||k.keluhan)}</span><span class="st">${esc(k.status)}</span></div>`).join('') : '<p class="meta">Belum ada kunjungan.</p>') + '</div>';
   }
-  if(p){ hewanTerpilih=JSON.parse(p.dataset.pilih); $('terpilih').textContent=`Hewan dipilih: ${hewanTerpilih.nama} (${hewanTerpilih.nama_pemilik})`; $('terpilih').classList.remove('hidden'); }
+  if(p){ hewanTerpilih=JSON.parse(p.dataset.pilih); $('terpilih').textContent=`Hewan dipilih: ${hewanTerpilih.nama} (pemilik ${hewanTerpilih.nama_pemilik})`; $('terpilih').classList.remove('hidden'); }
 };
 $('btnReset').onclick = ()=>{ hewanTerpilih=null; ['hNama','hJenis','hUmur','hPemilik','hHp','keluhan'].forEach(i=>$(i).value=''); $('terpilih').classList.add('hidden'); $('urgensiManual').value=''; };
 
